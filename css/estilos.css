@@ -1,0 +1,1670 @@
+
+/* ==========================================
+   1. VARIABLES Y CONFIGURACIÓN GENERAL
+========================================== */
+
+:root {
+    --rosa: #f7dfe3;
+    --rosa-claro: #fff7f5;
+    --rosa-medio: #e9aab7;
+    --rojo: #a92f4b;
+    --vino: #70263b;
+    --texto: #563b42;
+    --crema: #fffaf0;
+
+    --sombra: 0 18px 55px rgba(125, 48, 70, .12);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    color: var(--texto);
+
+    background: linear-gradient(
+        145deg,
+        #fff8f0 0%,
+        #f9e3e8 48%,
+        #f5d4dd 100%
+    );
+
+    font-family: "DM Sans", sans-serif;
+    overflow-x: hidden;
+}
+
+button,
+a {
+    font: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.oculto {
+    display: none !important;
+}
+
+
+/* ==========================================
+   2. FONDO DECORATIVO
+========================================== */
+
+.hearts-bg {
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+    z-index: 0;
+
+    background-image:
+        radial-gradient(
+            rgba(169, 47, 75, .08) 1px,
+            transparent 1px
+        );
+
+    background-size: 24px 24px;
+}
+
+main,
+.contenido {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ==========================================
+   3. PANTALLA DEL SOBRE
+========================================== */
+
+.sobre-pantalla {
+    position: fixed;
+    inset: 0;
+
+    z-index: 9999;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    background: linear-gradient(
+        135deg,
+        #fff0f3,
+        #f4cbd5,
+        #fce8e8
+    );
+
+    transition:
+        opacity 1s ease,
+        visibility 1s ease;
+}
+
+.sobre-pantalla.cerrado {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.sobre-contenedor {
+    width: 100%;
+    max-width: 450px;
+    padding: 25px;
+}
+
+
+/* SOBRE */
+
+.sobre {
+    width: 260px;
+    height: 170px;
+
+    position: relative;
+
+    margin: 0 auto 45px;
+
+    perspective: 1000px;
+}
+
+.sobre-base {
+    position: absolute;
+    inset: 0;
+
+    background: #c83f5c;
+
+    border-radius: 8px;
+
+    z-index: 2;
+}
+
+
+/* TAPA DEL SOBRE */
+
+.sobre-tapa {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 0;
+    height: 0;
+
+    border-left: 130px solid transparent;
+    border-right: 130px solid transparent;
+    border-top: 100px solid #a92f4b;
+
+    transform-origin: top;
+
+    transition: transform 1s ease;
+
+    z-index: 4;
+}
+
+
+/* CARTA DENTRO DEL SOBRE */
+
+.sobre-carta {
+    position: absolute;
+
+    left: 15px;
+    right: 15px;
+    bottom: 10px;
+
+    height: 125px;
+
+    background: #fffaf0;
+
+    border-radius: 5px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: "Allura", cursive;
+    font-size: 25px;
+
+    color: #a92f4b;
+
+    transition: transform 1s ease;
+
+    z-index: 1;
+}
+
+
+/* CORAZÓN DEL SOBRE */
+
+.sobre-corazon {
+    position: absolute;
+
+    top: 65px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    color: white;
+    font-size: 35px;
+
+    z-index: 5;
+
+    transition: opacity .3s;
+}
+
+
+/* TEXTOS DE BIENVENIDA */
+
+.sobre-pantalla h2 {
+    color: #70263b;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: 30px;
+
+    margin-bottom: 8px;
+}
+
+.sobre-pantalla p {
+    color: #754653;
+
+    margin-bottom: 25px;
+}
+
+
+/* BOTÓN DEL SOBRE */
+
+.sobre-pantalla button {
+    border: none;
+
+    padding: 14px 28px;
+
+    border-radius: 30px;
+
+    color: white;
+    background: #a92f4b;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px #a92f4b44;
+
+    transition: .3s ease;
+}
+
+.sobre-pantalla button:hover {
+    background: #7f203a;
+
+    transform: scale(1.05);
+}
+
+
+/* ANIMACIÓN DE APERTURA */
+
+.sobre.abriendo .sobre-tapa {
+    transform: rotateX(180deg);
+
+    z-index: 0;
+}
+
+.sobre.abriendo .sobre-carta {
+    transform: translateY(-110px);
+
+    z-index: 3;
+}
+
+.sobre.abriendo .sobre-corazon {
+    opacity: 0;
+}
+
+
+/* ==========================================
+   4. PORTADA PRINCIPAL
+========================================== */
+
+.portada {
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: grid;
+    place-items: center;
+
+    padding: 28px 18px;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.portada::before,
+.portada::after {
+    content: "♡";
+
+    position: absolute;
+
+    color: rgba(169, 47, 75, .16);
+
+    font-size: clamp(150px, 24vw, 310px);
+
+    line-height: 1;
+}
+
+.portada::before {
+    left: -65px;
+    bottom: 2%;
+
+    transform: rotate(-18deg);
+}
+
+.portada::after {
+    right: -65px;
+    top: 2%;
+
+    transform: rotate(18deg);
+}
+
+.portada-card {
+    width: min(100%, 720px);
+
+    padding: clamp(35px, 7vw, 72px) 25px;
+
+    text-align: center;
+
+    border: 1px solid rgba(255,255,255,.8);
+
+    border-radius: 30px;
+
+    background: rgba(255,250,245,.82);
+
+    box-shadow: var(--sombra);
+
+    backdrop-filter: blur(8px);
+
+    position: relative;
+    z-index: 1;
+}
+
+.mini-frase {
+    color: var(--rojo);
+
+    letter-spacing: .19em;
+
+    font-size: .72rem;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+}
+
+.corazon-grande {
+    color: #d94d6b;
+
+    font-size: 54px;
+
+    margin: 16px 0 5px;
+
+    animation: latido 1.5s infinite;
+}
+
+.sobre-titulo {
+    font-family: "Allura", cursive;
+
+    font-size: 2.4rem;
+
+    margin: 0;
+
+    color: var(--vino);
+}
+
+.portada h1 {
+    font-family: "Playfair Display", serif;
+
+    font-size: clamp(2.2rem, 7vw, 4.4rem);
+
+    line-height: 1.12;
+
+    margin: 8px 0 18px;
+
+    color: var(--vino);
+}
+
+.portada h1 span {
+    display: block;
+
+    color: var(--rojo);
+}
+
+.portada-texto {
+    max-width: 440px;
+
+    margin: 0 auto 28px;
+
+    line-height: 1.8;
+}
+
+.fecha-portada {
+    margin: 22px 0 0;
+
+    font-size: .8rem;
+
+    letter-spacing: .15em;
+
+    color: var(--rojo);
+}
+
+.decoracion {
+    position: absolute;
+
+    color: #d77b91;
+
+    font-size: 70px;
+}
+
+.decoracion-izq {
+    left: 8%;
+    top: 17%;
+
+    transform: rotate(-15deg);
+}
+
+.decoracion-der {
+    right: 8%;
+    bottom: 15%;
+
+    transform: rotate(15deg);
+}
+
+
+/* ==========================================
+   5. BOTONES
+========================================== */
+
+.boton {
+    border: 0;
+
+    cursor: pointer;
+
+    border-radius: 999px;
+
+    padding: 14px 25px;
+
+    transition: .25s ease;
+}
+
+.boton:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 10px 25px rgba(169,47,75,.2);
+}
+
+.boton-principal {
+    color: white;
+
+    background: linear-gradient(
+        120deg,
+        #c33f5c,
+        #9d2947
+    );
+
+    font-weight: 700;
+}
+
+.boton-principal span {
+    margin-left: 8px;
+}
+
+.boton-secundario {
+    color: var(--rojo);
+
+    border: 1px solid var(--rosa-medio);
+
+    background: rgba(255,255,255,.55);
+
+    margin-top: 15px;
+}
+
+
+/* ==========================================
+   6. BARRA SUPERIOR
+========================================== */
+
+.barra {
+    width: min(1100px, calc(100% - 36px));
+
+    margin: auto;
+
+    padding: 20px 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 14px;
+}
+
+.marca {
+    font-family: "Playfair Display", serif;
+
+    font-size: 1.15rem;
+
+    color: var(--vino);
+}
+
+.marca span {
+    color: var(--rojo);
+}
+
+.boton-musica {
+    border: 1px solid rgba(169,47,75,.25);
+
+    background: rgba(255,255,255,.6);
+
+    color: var(--vino);
+
+    padding: 10px 15px;
+
+    border-radius: 999px;
+
+    cursor: pointer;
+
+    transition: .3s ease;
+}
+
+.boton-musica:hover {
+    background: white;
+
+    transform: scale(1.04);
+}
+
+
+/* ==========================================
+   7. SECCIÓN PRINCIPAL
+========================================== */
+
+.seccion {
+    padding: 85px 20px;
+}
+
+.hero {
+    min-height: 76vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.etiqueta {
+    color: var(--rojo);
+
+    letter-spacing: .19em;
+
+    font-size: .72rem;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+}
+
+.hero h2,
+.seccion h2 {
+    color: var(--vino);
+
+    font-family: "Playfair Display", serif;
+
+    font-size: clamp(2.3rem, 6vw, 4rem);
+
+    line-height: 1.12;
+
+    margin: 14px 0;
+}
+
+h2 em {
+    font-family: "Allura", cursive;
+
+    font-style: normal;
+
+    color: var(--rojo);
+
+    font-size: 1.25em;
+
+    font-weight: 400;
+}
+
+.bajada,
+.descripcion {
+    max-width: 570px;
+
+    line-height: 1.8;
+
+    text-align: center;
+}
+
+.linea-corazones {
+    color: #c64a68;
+
+    font-size: 1.5rem;
+
+    letter-spacing: .12em;
+
+    margin: 22px 0;
+}
+
+
+/* ==========================================
+   8. GALERÍA DE FOTOGRAFÍAS
+========================================== */
+
+.recuerdos {
+    background: rgba(255,250,245,.66);
+
+    text-align: center;
+}
+
+.galeria {
+    width: min(1000px, 100%);
+
+    margin: 38px auto 0;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 22px;
+
+    align-items: start;
+}
+
+.foto {
+    margin: 0;
+
+    padding: 12px 12px 18px;
+
+    background: white;
+
+    box-shadow: var(--sombra);
+
+    transform: rotate(-1deg);
+
+    transition: transform .3s ease;
+}
+
+.foto:hover {
+    transform: rotate(0deg) scale(1.03);
+}
+
+.foto:nth-child(2) {
+    transform: rotate(1.5deg);
+
+    margin-top: 35px;
+}
+
+.foto:nth-child(3) {
+    transform: rotate(-1.5deg);
+
+    margin-top: 10px;
+}
+
+.foto img {
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 4 / 5;
+
+    object-fit: cover;
+
+    background: var(--rosa);
+}
+
+.foto figcaption {
+    font-family: "Allura", cursive;
+
+    color: var(--vino);
+
+    font-size: 1.55rem;
+
+    padding-top: 10px;
+}
+
+
+/* ==========================================
+   9. CARTA ROMÁNTICA
+========================================== */
+
+.carta-seccion {
+    text-align: center;
+}
+
+.carta {
+    max-width: 760px;
+
+    margin: 35px auto 0;
+
+    padding: clamp(28px, 6vw, 58px);
+
+    text-align: left;
+
+    position: relative;
+
+    background: #fffaf0;
+
+    border: 1px solid #ead9c8;
+
+    box-shadow: var(--sombra);
+
+    background-image:
+        repeating-linear-gradient(
+            transparent,
+            transparent 34px,
+            rgba(169,47,75,.055) 35px
+        );
+
+    line-height: 1.9;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: 1.02rem;
+}
+
+.carta p {
+    margin: 0 0 18px;
+}
+
+.carta .saludo {
+    font-family: "Allura", cursive;
+
+    color: var(--rojo);
+
+    font-size: 2.4rem;
+}
+
+.carta-sello {
+    position: absolute;
+
+    right: 24px;
+    top: 18px;
+
+    color: #d65b76;
+
+    font-size: 1.7rem;
+}
+
+.despedida {
+    text-align: right;
+
+    color: var(--vino);
+
+    font-family: "Allura", cursive;
+
+    font-size: 2rem;
+}
+
+.despedida span {
+    color: #d34b68;
+}
+
+
+/* ==========================================
+   10. MENSAJE FINAL
+========================================== */
+
+.final {
+    text-align: center;
+
+    background: linear-gradient(
+        145deg,
+        #f7dce2,
+        #fff5ed
+    );
+}
+
+.final-corazon {
+    color: #d64d6a;
+
+    font-size: 55px;
+
+    animation: latido 1.5s infinite;
+}
+
+.final p:not(.etiqueta):not(.firma) {
+    line-height: 1.8;
+}
+
+.firma {
+    color: var(--rojo);
+
+    font-family: "Allura", cursive;
+
+    font-size: 2.2rem;
+}
+
+.volver {
+    display: inline-block;
+
+    margin-top: 15px;
+
+    color: var(--rojo);
+
+    border-bottom: 1px solid currentColor;
+
+    padding-bottom: 4px;
+}
+
+
+/* ==========================================
+   11. PIE DE PÁGINA
+========================================== */
+
+footer {
+    padding: 22px;
+
+    text-align: center;
+
+    color: #8e5966;
+
+    font-size: .8rem;
+}
+
+
+/* ==========================================
+   12. ANIMACIONES
+========================================== */
+
+@keyframes latido {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.13);
+    }
+
+}
+
+.aparecer {
+    animation: aparecer .9s ease both;
+}
+
+@keyframes aparecer {
+
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ==========================================
+   13. DISEÑO PARA CELULARES
+========================================== */
+
+@media (max-width: 700px) {
+
+    .barra {
+        align-items: flex-start;
+    }
+
+    .boton-musica {
+        font-size: .78rem;
+
+        padding: 9px 11px;
+    }
+
+    .galeria {
+        grid-template-columns: 1fr;
+
+        max-width: 430px;
+
+        gap: 24px;
+    }
+
+    .foto,
+    .foto:nth-child(2),
+    .foto:nth-child(3) {
+        margin: 0;
+
+        transform: none;
+    }
+
+    .foto img {
+        aspect-ratio: 4 / 3;
+    }
+
+    .seccion {
+        padding: 65px 18px;
+    }
+
+    .hero {
+        min-height: 68vh;
+    }
+
+    .decoracion-izq {
+        left: 1%;
+        top: 8%;
+    }
+
+    .decoracion-der {
+        right: 1%;
+        bottom: 7%;
+    }
+
+    .carta {
+        font-size: .96rem;
+    }
+
+}
+
+
+/* ==========================================
+   14. AJUSTES PARA PANTALLAS PEQUEÑAS
+========================================== */
+
+@media (max-width: 380px) {
+
+    .sobre {
+        transform: scale(.85);
+        margin-bottom: 25px;
+    }
+
+    .sobre-pantalla h2 {
+        font-size: 25px;
+    }
+
+    .portada-card {
+        padding: 35px 18px;
+    }
+
+    .sobre-titulo {
+        font-size: 2rem;
+    }
+
+    .hero h2 {
+        font-size: 2.2rem;
+    }
+
+    .boton-musica {
+        font-size: .7rem;
+    }
+
+}
+
+/* ==========================================
+   CONTADOR DE NUESTRA HISTORIA
+========================================== */
+
+.contador-seccion {
+    position: relative;
+    padding: 90px 5%;
+    overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        #fff4f4,
+        #f9dce2,
+        #fff1ed
+    );
+}
+
+.contador-encabezado {
+    max-width: 1200px;
+    margin: auto;
+    text-align: left;
+}
+
+.contador-encabezado h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    line-height: 1.12;
+    color: #252025;
+    margin: 25px 0;
+}
+
+.contador-encabezado h2 span {
+    display: block;
+    color: #b5274a;
+}
+
+.contador-encabezado > p:last-child {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    max-width: 550px;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.contador-diseno {
+    max-width: 1200px;
+    margin: 55px auto 0;
+
+    display: grid;
+    grid-template-columns: .7fr 1.3fr;
+
+    align-items: center;
+    gap: 30px;
+}
+
+/* RELOJ CON FORMA DE CORAZÓN */
+
+.reloj-corazon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    min-height: 300px;
+}
+
+.reloj-icono {
+    font-size: clamp(180px, 25vw, 290px);
+    color: #bd2348;
+    text-shadow: 0 12px 20px #bd234833;
+    line-height: 1;
+    animation: latido 2s infinite;
+}
+
+.reloj-corazon span {
+    position: absolute;
+    font-size: 75px;
+    color: #f5b8c5;
+    transform: translate(35px, 35px);
+}
+
+/* TARJETA DEL CONTADOR */
+
+.contador-tarjeta {
+    background: rgba(255,255,255,.92);
+
+    padding: 35px 25px;
+
+    border-radius: 25px;
+
+    box-shadow: 0 15px 45px rgba(116,35,58,.16);
+
+    border: 1px solid #f1d4dc;
+}
+
+.contador-tarjeta h3 {
+    text-align: center;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: 1.7rem;
+
+    color: #a92345;
+
+    margin-bottom: 30px;
+}
+
+/* TIEMPO */
+
+.contador-tiempo {
+    display: grid;
+
+    grid-template-columns: repeat(11, auto);
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 9px;
+
+    padding-bottom: 30px;
+
+    border-bottom: 1px solid #f0dce1;
+}
+
+.tiempo-item {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 8px;
+}
+
+.tiempo-item strong {
+    font-family: "Playfair Display", serif;
+
+    color: #ae2345;
+
+    font-size: clamp(1.2rem, 3vw, 2.1rem);
+}
+
+.tiempo-item span {
+    font-size: .62rem;
+
+    color: #563b42;
+
+    font-weight: 700;
+
+    letter-spacing: .04em;
+}
+
+.separador {
+    font-size: 1.4rem;
+    color: #d7a4b0;
+    margin-top: -15px;
+}
+
+/* ESTADÍSTICAS */
+
+.contador-estadisticas {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 12px;
+
+    margin-top: 25px;
+}
+
+.estadistica {
+    text-align: center;
+
+    background: #fff5f5;
+
+    border: 1px solid #f2dce1;
+
+    border-radius: 13px;
+
+    padding: 17px 7px;
+
+    transition: .3s ease;
+}
+
+.estadistica:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 8px 20px #a92f4b22;
+}
+
+.estadistica > span {
+    display: block;
+
+    color: #bd2348;
+
+    font-size: 2rem;
+
+    margin-bottom: 10px;
+}
+
+.estadistica p {
+    font-size: .75rem;
+
+    margin-bottom: 8px;
+}
+
+.estadistica strong {
+    display: block;
+
+    color: #292029;
+
+    font-size: 1.1rem;
+}
+
+/* MENSAJE INFERIOR */
+
+.mensaje-contador {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    margin-top: 25px;
+
+    color: #a92345;
+
+    text-align: center;
+}
+
+.mensaje-contador span {
+    font-size: 1.3rem;
+}
+
+.mensaje-contador p {
+    font-family: "Playfair Display", serif;
+
+    font-size: .95rem;
+
+    line-height: 1.6;
+}
+
+/* FRASE FINAL */
+
+.contador-frase {
+    max-width: 1200px;
+
+    margin: 55px auto 0;
+
+    text-align: right;
+
+    color: #a92345;
+}
+
+.contador-frase p {
+    font-family: "Allura", cursive;
+
+    font-size: 2.5rem;
+}
+
+.contador-frase span {
+    font-size: .9rem;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 850px) {
+
+    .contador-diseno {
+        grid-template-columns: 1fr;
+    }
+
+    .reloj-corazon {
+        min-height: 190px;
+    }
+
+    .reloj-icono {
+        font-size: 180px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .contador-seccion {
+        padding: 65px 15px;
+    }
+
+    .contador-encabezado {
+        text-align: center;
+    }
+
+    .contador-encabezado h2 {
+        font-size: 2.7rem;
+    }
+
+    .contador-tarjeta {
+        padding: 25px 12px;
+    }
+
+    .contador-tiempo {
+        gap: 4px;
+    }
+
+    .tiempo-item strong {
+        font-size: 1.15rem;
+    }
+
+    .tiempo-item span {
+        font-size: .48rem;
+    }
+
+    .separador {
+        font-size: .9rem;
+    }
+
+    .contador-estadisticas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contador-frase {
+        text-align: center;
+    }
+
+    .contador-frase p {
+        font-size: 2rem;
+    }
+
+}
+
+/* CUENTA REGRESIVA DEL ANIVERSARIO */
+
+.cuenta-regresiva {
+    margin-top: 30px;
+    padding: 25px 12px;
+
+    border-top: 1px solid #f0dce1;
+    border-bottom: 1px solid #f0dce1;
+
+    background: linear-gradient(
+        135deg,
+        #fff8f7,
+        #fff0f3
+    );
+
+    border-radius: 15px;
+}
+
+.cuenta-regresiva h3 {
+    color: #a92345;
+    font-family: "Playfair Display", serif;
+    font-size: 1.45rem;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.fecha-aniversario {
+    text-align: center;
+    color: #a92345;
+    font-weight: 700;
+    letter-spacing: 3px;
+    font-size: .85rem;
+    margin-bottom: 22px;
+}
+
+.cuenta-regresiva .contador-tiempo {
+    border: none;
+    padding-bottom: 10px;
+}
+
+.mensaje-aniversario {
+    text-align: center;
+    color: #a92345;
+    font-family: "Allura", cursive;
+    font-size: 1.7rem;
+    margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+    .cuenta-regresiva {
+        padding: 20px 5px;
+    }
+
+    .cuenta-regresiva h3 {
+        font-size: 1.2rem;
+    }
+
+    .fecha-aniversario {
+        font-size: .72rem;
+        letter-spacing: 2px;
+    }
+
+    .mensaje-aniversario {
+        font-size: 1.4rem;
+    }
+}
+
+/* ==========================================
+   PORTADA PANORÁMICA CON FOTOGRAFÍA
+========================================== */
+
+.portada-fotografica {
+    position: relative;
+
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    padding: 30px 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+
+    background: #682b40;
+}
+
+/* FOTOGRAFÍA */
+
+.portada-imagen {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    z-index: 0;
+}
+
+/* CAPA PARA DAR CONTRASTE */
+
+.portada-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 1;
+
+    background: linear-gradient(
+        90deg,
+        rgba(45, 15, 29, .68),
+        rgba(65, 19, 39, .30),
+        rgba(45, 15, 29, .55)
+    );
+}
+
+/* CONTENIDO */
+
+.portada-fotografica .portada-contenido {
+    position: relative;
+
+    z-index: 2;
+
+    width: min(100%, 900px);
+
+    padding: 45px 25px;
+
+    background: transparent;
+
+    border: none;
+
+    box-shadow: none;
+
+    backdrop-filter: none;
+
+    color: white;
+
+    text-align: center;
+}
+
+/* TEXTO PEQUEÑO */
+
+.portada-fotografica .mini-frase {
+    color: #ffe2e8;
+
+    font-size: .85rem;
+
+    letter-spacing: .25em;
+
+    font-weight: 600;
+}
+
+/* CORAZÓN */
+
+.portada-fotografica .corazon-grande {
+    color: #ffb6c7;
+
+    font-size: 65px;
+
+    margin: 20px 0;
+}
+
+/* TEXTO DECORATIVO */
+
+.portada-fotografica .sobre-titulo {
+    color: white;
+
+    font-family: "Allura", cursive;
+
+    font-size: clamp(2.3rem, 5vw, 4rem);
+}
+
+/* TÍTULO PRINCIPAL */
+
+.portada-fotografica h1 {
+    color: white;
+
+    font-family: "Playfair Display", serif;
+
+    font-size: clamp(2.7rem, 7vw, 5.8rem);
+
+    line-height: 1.12;
+
+    margin: 15px 0 20px;
+
+    text-shadow: 0 3px 15px rgba(0,0,0,.25);
+}
+
+.portada-fotografica h1 span {
+    color: #ffd0dc;
+
+    display: block;
+}
+
+/* DESCRIPCIÓN */
+
+.portada-fotografica .portada-texto {
+    color: #fff5f7;
+
+    max-width: 580px;
+
+    margin: 0 auto 25px;
+
+    font-size: 1.1rem;
+
+    line-height: 1.8;
+}
+
+/* FECHA */
+
+.portada-fotografica .fecha-portada {
+    color: #ffe1e8;
+
+    font-size: .85rem;
+
+    letter-spacing: .2em;
+
+    margin: 25px 0;
+}
+
+/* BOTÓN */
+
+.boton-portada {
+    display: inline-flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 15px;
+
+    padding: 16px 30px;
+
+    border-radius: 50px;
+
+    background: #fff7f5;
+
+    color: #9d2947;
+
+    border: 1px solid rgba(255,255,255,.7);
+
+    font-weight: 700;
+
+    transition: .3s ease;
+}
+
+.boton-portada:hover {
+    background: #f8dce3;
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 10px 30px rgba(0,0,0,.2);
+}
+
+/* INDICADOR INFERIOR */
+
+.portada-indicador {
+    position: absolute;
+
+    bottom: 25px;
+
+    left: 0;
+    right: 0;
+
+    z-index: 2;
+
+    text-align: center;
+
+    color: white;
+
+    font-family: "Allura", cursive;
+
+    font-size: 1.8rem;
+}
+
+.portada-indicador span {
+    display: block;
+
+    color: #ffc0cf;
+
+    font-size: 1.5rem;
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+
+    .portada-fotografica {
+        min-height: 100svh;
+
+        padding: 20px 12px;
+    }
+
+    .portada-fotografica .portada-contenido {
+        padding: 30px 12px;
+    }
+
+    .portada-fotografica .mini-frase {
+        font-size: .65rem;
+
+        letter-spacing: .15em;
+    }
+
+    .portada-fotografica h1 {
+        font-size: 2.8rem;
+    }
+
+    .portada-fotografica .portada-texto {
+        font-size: .95rem;
+    }
+
+    .portada-imagen {
+        object-position: center;
+    }
+
+}
+
+/* ==========================================
+   CORREGIR SUPERPOSICIÓN EN LA PORTADA
+========================================== */
+
+/* Dar espacio al contenido principal */
+.portada-fotografica .portada-contenido {
+    padding-bottom: 75px;
+}
+
+/* Separar el botón de los textos */
+.portada-fotografica .boton-portada {
+    position: relative;
+    z-index: 5;
+    margin-top: 28px;
+    margin-bottom: 20px;
+}
+
+/* Colocar el mensaje inferior fuera del contenido */
+.portada-fotografica .portada-indicador {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    pointer-events: none;
+    font-size: 1.35rem;
+}
+
+/* Evitar superposiciones en celulares */
+@media (max-width: 600px) {
+
+    .portada-fotografica .portada-contenido {
+        padding-bottom: 85px;
+    }
+
+    .portada-fotografica .boton-portada {
+        margin-top: 20px;
+        margin-bottom: 25px;
+    }
+
+    .portada-fotografica .portada-indicador {
+        bottom: 8px;
+        font-size: 1.15rem;
+    }
+
+}

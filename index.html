@@ -1,0 +1,563 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7dfe3">
+    <meta name="description" content="Un regalo especial para celebrar nuestra historia de amor.">
+
+    <title>Para mi persona favorita ❤️</title>
+
+    <!-- TIPOGRAFÍAS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Allura&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <!-- =====================================
+         1. SOBRE DE BIENVENIDA
+    ====================================== -->
+
+    <div class="sobre-pantalla" id="sobrePantalla">
+
+        <div class="sobre-contenedor">
+
+            <div class="sobre" id="sobre">
+
+                <div class="sobre-carta">
+                    <span>Para ti, mi amor ❤️</span>
+                </div>
+
+                <div class="sobre-base"></div>
+                <div class="sobre-tapa"></div>
+                <div class="sobre-corazon">♥</div>
+
+            </div>
+
+            <h2>Una sorpresa para ti</h2>
+
+            <p>He preparado algo muy especial...</p>
+
+            <button id="botonAbrirSobre">
+                Abrir mi regalo ❤️
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- FONDO DECORATIVO -->
+    <div class="hearts-bg" aria-hidden="true"></div>
+
+
+    <main>
+
+        <!-- =====================================
+             2. ÚNICA PORTADA PANORÁMICA
+        ====================================== -->
+
+        <section class="portada portada-fotografica" id="portada">
+
+            <img
+                class="portada-imagen"
+                src="assets/images/foto4.jpg"
+                alt="Nuestra fotografía especial">
+
+            <div class="portada-overlay"></div>
+
+            <div class="portada-card portada-contenido">
+
+                <span class="mini-frase">
+                    UN DETALLE HECHO CON MUCHO AMOR
+                </span>
+
+                <div class="corazon-grande">♥</div>
+
+                <p class="sobre-titulo">
+                    Para mi persona favorita
+                </p>
+
+                <h1>
+                    Feliz
+                    <span>1 año y 10 meses</span>
+                </h1>
+
+                <p class="portada-texto">
+                    Una pequeña sorpresa para recordar
+                    lo bonito que es compartir esta
+                    historia contigo (Lo siento si no puedo dar más 😔  ).
+                </p>
+
+                <p class="fecha-portada">
+                    02 DE DICIEMBRE · NUESTRA HISTORIA
+                </p>
+
+                <a href="#contador" class="boton boton-portada">
+                    Ver nuestro contador ♥
+                    <span>↓</span>
+                </a>
+
+            </div>
+
+            <div class="portada-indicador">
+                Nuestra historia continúa...
+                <span>♡</span>
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             3. CONTENIDO PRINCIPAL
+             YA NO HAY UNA SEGUNDA PORTADA
+        ====================================== -->
+
+        <div class="contenido oculto" id="contenido">
+
+            <!-- BARRA SUPERIOR -->
+
+            <header class="barra">
+
+                <a class="marca" href="#contador">
+                    Nuestra historia <span>♥</span>
+                </a>
+
+                <button
+                    class="boton-musica"
+                    id="control-musica"
+                    aria-label="Reproducir o pausar música">
+
+                    <span id="icono-musica">♫</span>
+
+                    <span id="texto-musica">
+                        Reproducir música
+                    </span>
+
+                </button>
+
+            </header>
+
+
+            <!-- =====================================
+                 4. CONTADOR DE NUESTRA RELACIÓN
+            ====================================== -->
+
+            <section class="contador-seccion" id="contador">
+
+                <div class="contador-encabezado">
+
+                    <p class="etiqueta">
+                        DATING TIME · CALCULATOR
+                    </p>
+
+                    <h2>
+                        Every Second
+                        <span>Together Counts</span>
+                    </h2>
+
+                    <p>
+                        Cada segundo a tu lado cuenta.
+                        Celebremos cada instante de nuestra historia.
+                    </p>
+
+                </div>
+
+
+                <div class="contador-diseno">
+
+                    <!-- RELOJ DECORATIVO -->
+
+                    <div class="reloj-corazon">
+
+                        <div class="reloj-icono">♡</div>
+
+                        <span>♥</span>
+
+                    </div>
+
+
+                    <!-- TARJETA DEL CONTADOR -->
+
+                    <div class="contador-tarjeta">
+
+                        <h3>♥ Nuestro tiempo juntos ♥</h3>
+
+                        <!-- TIEMPO TRANSCURRIDO -->
+
+                        <div class="contador-tiempo">
+
+                            <div class="tiempo-item">
+                                <strong id="anios">00</strong>
+                                <span>AÑOS</span>
+                            </div>
+
+                            <div class="separador">:</div>
+
+                            <div class="tiempo-item">
+                                <strong id="meses">00</strong>
+                                <span>MESES</span>
+                            </div>
+
+                            <div class="separador">:</div>
+
+                            <div class="tiempo-item">
+                                <strong id="dias">00</strong>
+                                <span>DÍAS</span>
+                            </div>
+
+                            <div class="separador">:</div>
+
+                            <div class="tiempo-item">
+                                <strong id="horas">00</strong>
+                                <span>HORAS</span>
+                            </div>
+
+                            <div class="separador">:</div>
+
+                            <div class="tiempo-item">
+                                <strong id="minutos">00</strong>
+                                <span>MINUTOS</span>
+                            </div>
+
+                            <div class="separador">:</div>
+
+                            <div class="tiempo-item">
+                                <strong id="segundos">00</strong>
+                                <span>SEGUNDOS</span>
+                            </div>
+
+                        </div>
+
+
+                        <!-- CUENTA REGRESIVA -->
+
+                        <div class="cuenta-regresiva">
+
+                            <h3>♥ Nuestro próximo aniversario ♥</h3>
+
+                            <p class="fecha-aniversario">
+                                02 DE FEBRERO DE 2027
+                            </p>
+
+                            <div class="contador-tiempo">
+
+                                <div class="tiempo-item">
+                                    <strong id="faltanDias">00</strong>
+                                    <span>DÍAS</span>
+                                </div>
+
+                                <div class="separador">:</div>
+
+                                <div class="tiempo-item">
+                                    <strong id="faltanHoras">00</strong>
+                                    <span>HORAS</span>
+                                </div>
+
+                                <div class="separador">:</div>
+
+                                <div class="tiempo-item">
+                                    <strong id="faltanMinutos">00</strong>
+                                    <span>MINUTOS</span>
+                                </div>
+
+                                <div class="separador">:</div>
+
+                                <div class="tiempo-item">
+                                    <strong id="faltanSegundos">00</strong>
+                                    <span>SEGUNDOS</span>
+                                </div>
+
+                            </div>
+
+                            <p
+                                id="mensajeAniversario"
+                                class="mensaje-aniversario">
+
+                                Cada segundo nos acerca a nuestro aniversario ♥
+
+                            </p>
+
+                        </div>
+
+
+                        <!-- ESTADÍSTICAS -->
+
+                        <div class="contador-estadisticas">
+
+                            <div class="estadistica">
+                                <span>♥</span>
+                                <p>Días juntos</p>
+                                <strong id="totalDias">0</strong>
+                            </div>
+
+                            <div class="estadistica">
+                                <span>♡</span>
+                                <p>Semanas juntos</p>
+                                <strong id="totalSemanas">0</strong>
+                            </div>
+
+                            <div class="estadistica">
+                                <span>◷</span>
+                                <p>Horas juntos</p>
+                                <strong id="totalHoras">0</strong>
+                            </div>
+
+                            <div class="estadistica">
+                                <span>♥</span>
+                                <p>Próximo aniversario</p>
+                                <strong>02/02/2027</strong>
+                            </div>
+
+                        </div>
+
+
+                        <!-- MENSAJE -->
+
+                        <div class="mensaje-contador">
+
+                            <span>♥</span>
+
+                            <p>
+                                Cada segundo contigo es un recuerdo
+                                que quiero conservar para siempre.
+                            </p>
+
+                            <span>♥</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="contador-frase">
+
+                    <p>
+                        Moments turn into memories,
+                        memories last a lifetime.
+                    </p>
+
+                    <span>Con amor, para siempre ♡</span>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 5. GALERÍA DE FOTOGRAFÍAS
+            ====================================== -->
+
+            <section class="seccion recuerdos" id="recuerdos">
+
+                <p class="etiqueta">
+                    PEQUEÑOS INSTANTES,
+                    GRANDES RECUERDOS
+                </p>
+
+                <h2>
+                    Nuestros momentos
+                    <em>favoritos</em>
+                </h2>
+
+                <p class="descripcion">
+                    Cada fotografía guarda un pedacito
+                    de nuestra historia.
+                </p>
+
+                <div class="galeria">
+
+                    <figure class="foto foto-alta">
+
+                        <img
+                            src="assets/images/foto1.jpg"
+                            alt="Nuestro primer recuerdo"
+                            loading="lazy">
+
+                        <figcaption>
+                            Un recuerdo para guardar ♥
+                        </figcaption>
+
+                    </figure>
+
+
+                    <figure class="foto">
+
+                        <img
+                            src="assets/images/foto2.jpg"
+                            alt="Un momento especial juntos"
+                            loading="lazy">
+
+                        <figcaption>
+                            Contigo, todo es especial
+                        </figcaption>
+
+                    </figure>
+
+
+                    <figure class="foto">
+
+                        <img
+                            src="assets/images/foto3.jpg"
+                            alt="Otro recuerdo de nosotros"
+                            loading="lazy">
+
+                        <figcaption>
+                            Y los que todavía nos faltan
+                        </figcaption>
+
+                    </figure>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 6. CARTA DE AMOR
+            ====================================== -->
+
+            <section class="seccion carta-seccion" id="carta">
+
+                <p class="etiqueta">
+                    UNAS PALABRAS PARA TI
+                </p>
+
+                <h2>
+                    Una carta
+                    <em>de corazón</em>
+                </h2>
+
+                <article class="carta">
+
+                    <div class="carta-sello">♥</div>
+
+                    <p class="saludo">
+                        Mi amor,
+                    </p>
+
+                    <p>
+                        Qué increíble cómo ha pasado el tiempo,
+                        ¿verdad? A veces siento que fue hace
+                        poquito cuando comenzábamos a conocernos,
+                        cuando apenas intercambiábamos nuestras
+                        primeras palabras y poco a poco
+                        empezábamos a descubrir tantas cosas
+                        el uno del otro.
+                    </p>
+
+                    <p>
+                        Parece que fue ayer cuando todo comenzaba
+                        y ahora, sin darnos cuenta, ya estamos
+                        cumpliendo 1 año y 10 meses juntos.
+                        Es bonito mirar atrás y recordar cómo
+                        empezó todo, cómo dos personas que apenas
+                        se estaban conociendo terminaron
+                        compartiendo tantos momentos y creando
+                        tantos recuerdos.
+                    </p>
+
+                    <p>
+                        El tiempo ha pasado muy rápido,
+                        mi chiquita, pero qué bonito ha sido
+                        poder vivir cada una de esas etapas
+                        contigo. Me encanta ver todo lo que
+                        hemos vivido y construido desde aquel
+                        comienzo.
+                    </p>
+
+                    <p>
+                        Me hace feliz saber que seguimos
+                        compartiendo nuestra historia y que
+                        todavía tenemos muchísimos momentos
+                        bonitos por delante. Espero que sigamos
+                        sumando muchísimos meses y años más,
+                        que algún día miremos atrás y nos
+                        sorprendamos de todo el camino que
+                        hemos recorrido juntos.
+                    </p>
+
+                    <p class="despedida">
+                        Te amo muchísimo, mi chiquita.
+                        <span>♥</span>
+                    </p>
+
+                </article>
+
+            </section>
+
+
+            <!-- =====================================
+                 7. MENSAJE FINAL
+            ====================================== -->
+
+            <section class="final seccion">
+
+                <div class="final-corazon">♥</div>
+
+                <p class="etiqueta">
+                    Y ESTO ES SOLO UNA PARTE
+                    DE NUESTRA HISTORIA
+                </p>
+
+                <h2>
+                    Por muchos momentos
+                    <em>más juntos</em>
+                </h2>
+
+                <p>
+                    Gracias por formar parte de mis días
+                    y hacerlos más bonitos.
+                </p>
+
+                <p class="firma">
+                    Con todo mi amor ♥
+                </p>
+
+                <a href="#portada" class="volver">
+                    Volver al comienzo ↑
+                </a>
+
+            </section>
+
+
+            <!-- PIE DE PÁGINA -->
+
+            <footer>
+                Hecho especialmente para ti · 02.02.2025 ❤️
+            </footer>
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================
+         8. MÚSICA
+    ====================================== -->
+
+    <audio
+        id="musica"
+        src="assets/audio/cancion.mp3"
+        loop
+        preload="none">
+    </audio>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
